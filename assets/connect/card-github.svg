@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 78" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 78" width="100%" height="100%">
   <defs>
     <linearGradient id="card-border-gh" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#f59e0b"/>
@@ -7,32 +7,27 @@
   </defs>
 
   <style>
-    .plat-title { font-family: 'Courier New', 'JetBrains Mono', monospace; font-weight: 900; font-size: 13px; letter-spacing: 2px; fill: #f8fafc; }
-    .plat-user { font-family: 'Courier New', monospace; font-size: 9.5px; letter-spacing: 1px; fill: #94a3b8; }
+    .plat-title { font-family: 'Courier New', 'JetBrains Mono', monospace; font-weight: 900; font-size: 13.5px; letter-spacing: 2px; fill: #f8fafc; }
+    .plat-user { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 1px; fill: #94a3b8; }
     .status-text { font-family: 'Courier New', monospace; font-weight: 700; font-size: 9.5px; letter-spacing: 1.5px; fill: #10b981; }
   </style>
 
-  <!-- Frame -->
-  <polygon points="12,2 258,2 268,12 268,66 258,76 12,76 2,66 2,12" fill="#0b0f17" stroke="url(#card-border-gh)" stroke-width="1.3"/>
-  <rect x="5" y="5" width="260" height="68" fill="#111827" fill-opacity="0.3"/>
+  <polygon points="12,2 378,2 388,12 388,66 378,76 12,76 2,66 2,12" fill="#0b0f17" stroke="url(#card-border-gh)" stroke-width="1.3"/>
+  <rect x="5" y="5" width="380" height="68" fill="#111827" fill-opacity="0.3"/>
 
-  <!-- Icon Container -->
   <rect x="14" y="15" width="46" height="46" rx="6" fill="#030712" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.6"/>
-  <!-- GitHub Icon SVG -->
+  <!-- GitHub Icon -->
   <g transform="translate(24, 25) scale(0.052)">
     <path fill="#f8fafc" d="M256 0C114.6 0 0 114.6 0 256c0 113.1 73.3 209 175 242.9 12.8 2.4 17.5-5.6 17.5-12.3 0-6.1-.2-26.3-.3-47.7-71.2 15.5-86.2-30.2-86.2-30.2-11.6-29.6-28.4-37.5-28.4-37.5-23.2-15.9 1.8-15.5 1.8-15.5 25.7 1.8 39.2 26.4 39.2 26.4 22.8 39.1 59.9 27.8 74.5 21.3 2.3-16.5 8.9-27.8 16.2-34.2-56.9-6.5-116.7-28.4-116.7-126.5 0-28 10-50.8 26.3-68.8-2.6-6.5-11.4-32.5 2.5-67.9 0 0 21.5-6.9 70.5 26.3 20.4-5.7 42.3-8.5 64.1-8.6 21.8.1 43.7 2.9 64.1 8.6 49-33.2 70.5-26.3 70.5-26.3 14 35.4 5.2 61.4 2.6 67.9 16.4 18 26.3 40.8 26.3 68.8 0 98.4-59.9 120-117 126.4 9.2 8 17.4 23.6 17.4 47.6 0 34.4-.3 62.1-.3 70.6 0 6.8 4.6 14.8 17.6 12.3C438.8 464.9 512 369.1 512 256 512 114.6 397.4 0 256 0z"/>
   </g>
 
-  <!-- Labels -->
-  <text x="72" y="29" class="plat-title">GITHUB</text>
-  <text x="72" y="44" class="plat-user">aidil270</text>
+  <text x="74" y="29" class="plat-title">GITHUB</text>
+  <text x="74" y="44" class="plat-user">github.com/aidil270</text>
   
-  <!-- Status -->
-  <circle cx="76" cy="58" r="3.5" fill="#10b981">
+  <circle cx="78" cy="58" r="3.5" fill="#10b981">
     <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
   </circle>
-  <text x="85" y="61" class="status-text">CONNECTED</text>
+  <text x="87" y="61" class="status-text">CONNECTED</text>
 
-  <!-- Corner tick -->
-  <path d="M 262 70 L 264 70 L 264 68" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
+  <path d="M 382 70 L 384 70 L 384 68" stroke="#f59e0b" stroke-width="1.5" fill="none"/>
 </svg>
