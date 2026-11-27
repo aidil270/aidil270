@@ -1,46 +1,41 @@
 # 👾 .github/workflows/pacman.yml
-# GitHub Action untuk menghasilkan animasi Snake / Pac-Man Contribution Graph
+# GitHub Action untuk menghasilkan animasi Pac-Man Contribution Graph menggunakan abozanona/pacman-contribution-graph
 
-name: Generate Pac-Man Contribution Snake
+name: Generate Arcade Contribution Graph
 
 on:
   schedule:
-    # Berjalan setiap 12 jam (cron format: UTC)
-    - cron: "0 */12 * * *"
+    # Berjalan otomatis setiap 24 jam (UTC)
+    - cron: "0 0 * * *"
   
-  # Memungkinkan workflow dijalankan secara manual dari tab Actions
+  # Memungkinkan trigger manual via tab Actions
   workflow_dispatch:
 
-  # Otomatis update setiap ada push baru ke branch main
+  # Update setiap kali push ke main
   push:
     branches:
       - main
 
-permissions:
-  contents: write
-
 jobs:
   generate:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      # Menghasilkan animasi ular/pac-man dari kontribusi pengguna GitHub
-      - name: Generate Contribution Grid Snake SVG
-        uses: Platane/snk/svg-only@v3
+      - name: Generate Pac-Man Contribution Graph SVGs
+        uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=#F8D800&color_dots=#161b22,#0e4429,#006d32,#26a641,#39d353
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          games: 'pacman'
+          hide_month_labels: 'false'
 
-      # Deploy file SVG ke branch "output"
-      - name: Push Snake SVG to Output Branch
+      # Deploy file SVG hasil ke branch 'output'
+      - name: Push SVGs to Output Branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output

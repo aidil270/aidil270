@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 300" width="100%" height="100%">
+  <defs>
+    <!-- Background Grid Pattern -->
+    <pattern id="hud-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#162032" stroke-width="0.75" stroke-opacity="0.6"/>
+    </pattern>
+
+    <!-- Neon Gradients -->
+    <linearGradient id="primary-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#f59e0b" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#ef4444" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#f59e0b" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="badge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#141e2e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Text Glow Filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(1.4); }
+    }
+    @keyframes textCycle1 {
+      0%, 20% { opacity: 1; transform: translateY(0); }
+      25%, 95% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes textCycle2 {
+      0%, 20% { opacity: 0; transform: translateY(-8px); }
+      25%, 45% { opacity: 1; transform: translateY(0); }
+      50%, 100% { opacity: 0; transform: translateY(8px); }
+    }
+    @keyframes textCycle3 {
+      0%, 45% { opacity: 0; transform: translateY(-8px); }
+      50%, 70% { opacity: 1; transform: translateY(0); }
+      75%, 100% { opacity: 0; transform: translateY(8px); }
+    }
+    @keyframes textCycle4 {
+      0%, 70% { opacity: 0; transform: translateY(-8px); }
+      75%, 95% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(8px); }
+    }
+
+    .hud-title {
+      font-family: 'Courier New', 'JetBrains Mono', 'Fira Code', monospace;
+      font-weight: 900;
+      font-size: 38px;
+      letter-spacing: 6px;
+      fill: #f8fafc;
+    }
+    .hud-sub {
+      font-family: 'Courier New', 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 3px;
+      fill: #f59e0b;
+    }
+    .hud-cycling {
+      font-family: 'Courier New', 'JetBrains Mono', 'Fira Code', monospace;
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: 2px;
+      fill: #38bdf8;
+    }
+    .meta-text {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      fill: #64748b;
+    }
+    .line-1 { animation: textCycle1 12s infinite; }
+    .line-2 { animation: textCycle2 12s infinite; }
+    .line-3 { animation: textCycle3 12s infinite; }
+    .line-4 { animation: textCycle4 12s infinite; }
+    .pulse-ring { transform-origin: 326px 255px; animation: pulseDot 2s infinite ease-in-out; }
+  </style>
+
+  <!-- Card Frame (Futuristic Chamfered Corners) -->
+  <polygon points="25,5 825,5 845,25 845,275 825,295 25,295 5,275 5,25" fill="#0b0f17" stroke="url(#primary-glow)" stroke-width="1.8"/>
+
+  <!-- Subtle Grid Fill -->
+  <polygon points="26,6 824,6 844,26 844,274 824,294 26,294 6,274 6,26" fill="url(#hud-grid)"/>
+
+  <!-- Tactical HUD Tech Markings -->
+  <!-- Corner Tech Accents -->
+  <path d="M 8 35 L 8 15 L 28 15" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <path d="M 842 35 L 842 15 L 822 15" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <path d="M 8 265 L 8 285 L 28 285" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+  <path d="M 842 265 L 842 285 L 822 285" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+
+  <!-- Top System Header Meta -->
+  <text x="32" y="32" class="meta-text">// SYSTEM ID: AIDIL-270</text>
+  <text x="425" y="32" text-anchor="middle" class="meta-text">[ TACTICAL TERMINAL // REV-2026.11 ]</text>
+  <text x="818" y="32" text-anchor="end" class="meta-text">NODE: 0xMEDAN_ID</text>
+
+  <!-- Crosshair Guides -->
+  <line x1="30" y1="42" x2="820" y2="42" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="40" y="54" class="meta-text" fill="#ef4444">▶ SEC_LEVEL: 01 // AUTHENTICATED</text>
+
+  <!-- MAIN NAME DISPLAY -->
+  <text x="425" y="112" text-anchor="middle" class="hud-title" filter="url(#glow)">AIDIL NADOLY</text>
+
+  <!-- Glowing Horizontal Divider -->
+  <line x1="120" y1="130" x2="730" y2="130" stroke="url(#line-grad)" stroke-width="1.5"/>
+  <polygon points="425,126 429,130 425,134 421,130" fill="#f59e0b"/>
+
+  <!-- ROLE / TAGLINE -->
+  <text x="425" y="156" text-anchor="middle" class="hud-sub">FULL-STACK DEVELOPER • GAME DEV • UMKM DIGITAL SOLUTIONS</text>
+
+  <!-- DYNAMIC TYPING / CYCLING TEXT TERMINAL -->
+  <rect x="180" y="176" width="490" height="34" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="198" y="198" class="meta-text" fill="#f59e0b">&gt;&gt;</text>
+
+  <!-- Animated Text Lines -->
+  <g id="animated-text">
+    <text x="425" y="198" text-anchor="middle" class="hud-cycling line-1">CO-FOUNDER — TECHSERVE SOLUTIONS</text>
+    <text x="425" y="198" text-anchor="middle" class="hud-cycling line-2">INFORMATICS MANAGEMENT — POLITEKNIK NEGERI MEDAN</text>
+    <text x="425" y="198" text-anchor="middle" class="hud-cycling line-3">KETUA PANITIA — MI BLITZ MONTH WEB DEV</text>
+    <text x="425" y="198" text-anchor="middle" class="hud-cycling line-4">CREATOR — MORPH THE HUNTER (GODOT ENGINE)</text>
+  </g>
+
+  <!-- STATUS BADGE (OPEN TO INTERNSHIP & FREELANCE) -->
+  <g transform="translate(0, 0)">
+    <rect x="260" y="238" width="330" height="34" rx="17" fill="url(#badge-grad)" stroke="#f59e0b" stroke-width="1.4"/>
+    
+    <!-- Pulsing Radar Indicator -->
+    <circle cx="282" cy="255" r="7" fill="#10b981" fill-opacity="0.3" class="pulse-ring"/>
+    <circle cx="282" cy="255" r="4.5" fill="#10b981">
+      <animate attributeName="opacity" values="1;0.4;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <text x="432" y="261" text-anchor="middle" font-family="'Courier New', monospace" font-weight="700" font-size="11.5" letter-spacing="1.8px" fill="#ecfdf5">OPEN TO INTERNSHIP &amp; FREELANCE</text>
+  </g>
+
+  <!-- Corner Brackets Bottom -->
+  <line x1="30" y1="282" x2="160" y2="282" stroke="#1e293b" stroke-width="1"/>
+  <line x1="690" y1="282" x2="820" y2="282" stroke="#1e293b" stroke-width="1"/>
+</svg>
