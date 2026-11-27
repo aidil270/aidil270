@@ -97,25 +97,22 @@
 
   <!-- Card Frame (Futuristic Chamfered Corners) -->
   <polygon points="25,5 825,5 845,25 845,275 825,295 25,295 5,275 5,25" fill="#0b0f17" stroke="url(#primary-glow)" stroke-width="1.8"/>
-
-  <!-- Subtle Grid Fill -->
   <polygon points="26,6 824,6 844,26 844,274 824,294 26,294 6,274 6,26" fill="url(#hud-grid)"/>
 
   <!-- Tactical HUD Tech Markings -->
-  <!-- Corner Tech Accents -->
   <path d="M 8 35 L 8 15 L 28 15" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
   <path d="M 842 35 L 842 15 L 822 15" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
   <path d="M 8 265 L 8 285 L 28 285" fill="none" stroke="#ef4444" stroke-width="2.5"/>
   <path d="M 842 265 L 842 285 L 822 285" fill="none" stroke="#ef4444" stroke-width="2.5"/>
 
-  <!-- Top System Header Meta -->
-  <text x="32" y="32" class="meta-text">// SYSTEM ID: AIDIL-270</text>
-  <text x="425" y="32" text-anchor="middle" class="meta-text">[ TACTICAL TERMINAL // REV-2026.11 ]</text>
-  <text x="818" y="32" text-anchor="end" class="meta-text">NODE: 0xMEDAN_ID</text>
+  <!-- Top System Header Meta (Audited Safe Coordinates) -->
+  <text x="24" y="28" text-anchor="start" class="meta-text">// SYS_ID: AIDIL-270</text>
+  <text x="425" y="28" text-anchor="middle" class="meta-text">[ TACTICAL TERMINAL // VER. 2026 ]</text>
+  <text x="826" y="28" text-anchor="end" class="meta-text">NODE: MEDAN_ID</text>
 
   <!-- Crosshair Guides -->
-  <line x1="30" y1="42" x2="820" y2="42" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
-  <text x="40" y="54" class="meta-text" fill="#ef4444">▶ SEC_LEVEL: 01 // AUTHENTICATED</text>
+  <line x1="24" y1="38" x2="826" y2="38" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="28" y="52" class="meta-text" fill="#ef4444">▶ SEC_LEVEL: 01 // AUTHENTICATED</text>
 
   <!-- MAIN NAME DISPLAY -->
   <text x="425" y="112" text-anchor="middle" class="hud-title" filter="url(#glow)">AIDIL NADOLY</text>
@@ -153,6 +150,6 @@
   </g>
 
   <!-- Corner Brackets Bottom -->
-  <line x1="30" y1="282" x2="160" y2="282" stroke="#1e293b" stroke-width="1"/>
-  <line x1="690" y1="282" x2="820" y2="282" stroke="#1e293b" stroke-width="1"/>
+  <line x1="24" y1="282" x2="160" y2="282" stroke="#1e293b" stroke-width="1"/>
+  <line x1="690" y1="282" x2="826" y2="282" stroke="#1e293b" stroke-width="1"/>
 </svg>

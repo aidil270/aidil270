@@ -27,22 +27,29 @@
   <style>
     .dos-title {
       font-family: 'Courier New', 'JetBrains Mono', 'Fira Code', monospace;
-      font-weight: 900;
-      font-size: 14px;
-      letter-spacing: 3px;
-      fill: #f59e0b;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 2px;
+      fill: #f8fafc;
     }
-    .dos-meta {
+    .dos-meta-left {
       font-family: 'Courier New', monospace;
       font-size: 10px;
       letter-spacing: 1.5px;
       fill: #64748b;
     }
+    .dos-meta-right {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      fill: #10b981;
+      font-weight: 700;
+    }
     .sec-header {
       font-family: 'Courier New', 'JetBrains Mono', monospace;
       font-weight: 800;
-      font-size: 11.5px;
-      letter-spacing: 2px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
     }
     .item-bullet {
       font-family: 'Courier New', monospace;
@@ -52,9 +59,15 @@
     .item-text {
       font-family: 'Courier New', 'JetBrains Mono', monospace;
       font-weight: 500;
-      font-size: 11.5px;
-      letter-spacing: 0.5px;
+      font-size: 11px;
+      letter-spacing: 0.3px;
       fill: #cbd5e1;
+    }
+    .item-sub {
+      font-family: 'Courier New', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.2px;
+      fill: #94a3b8;
     }
     .item-bold {
       font-weight: 700;
@@ -62,7 +75,7 @@
     }
   </style>
 
-  <!-- Frame Background with Chamfered Corners (Exact match to header.svg) -->
+  <!-- Frame Background with Chamfered Corners -->
   <polygon points="25,5 825,5 845,25 845,225 825,245 25,245 5,225 5,25" fill="#0b0f17" stroke="url(#dos-border)" stroke-width="1.8"/>
   <polygon points="26,6 824,6 844,26 844,224 824,244 26,244 6,224 6,26" fill="url(#dos-grid)"/>
 
@@ -72,64 +85,69 @@
   <path d="M 8 215 L 8 235 L 28 235" fill="none" stroke="#ef4444" stroke-width="2.5"/>
   <path d="M 842 215 L 842 235 L 822 235" fill="none" stroke="#ef4444" stroke-width="2.5"/>
 
-  <!-- Top System Header Meta -->
-  <text x="32" y="30" class="dos-meta">// CLASSIFIED DOSSIER</text>
-  <text x="425" y="30" text-anchor="middle" class="dos-title">OPERATOR DOSSIER // AIDIL NADOLY [aidil270]</text>
-  <text x="818" y="30" text-anchor="end" class="dos-meta">STATUS: ACTIVE</text>
+  <!-- ================= TOP HEADER (STRICT COORDINATES) ================= -->
+  <!-- Left Header -->
+  <text x="24" y="28" text-anchor="start" class="dos-meta-left">// SYS_DOSSIER</text>
+  <!-- Center Title -->
+  <text x="425" y="28" text-anchor="middle" class="dos-title">OPERATOR DOSSIER // AIDIL NADOLY</text>
+  <!-- Right Status -->
+  <text x="826" y="28" text-anchor="end" class="dos-meta-right">STATUS: ACTIVE</text>
 
   <!-- Divider Line -->
-  <line x1="30" y1="42" x2="820" y2="42" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="24" y1="38" x2="826" y2="38" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,4"/>
 
-  <!-- ================= LEFT PANEL: AFFILIATION & IDENTITY ================= -->
-  <g transform="translate(30, 54)">
-    <rect x="0" y="0" width="385" height="152" rx="6" fill="url(#box-grad-1)" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.35"/>
-    <rect x="0" y="0" width="4" height="152" rx="2" fill="#f59e0b"/>
+  <!-- ================= LEFT COLUMN: x=24 sampai x=410 (width: 386) ================= -->
+  <g transform="translate(24, 50)">
+    <rect x="0" y="0" width="386" height="154" rx="6" fill="url(#box-grad-1)" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.35"/>
+    <rect x="0" y="0" width="4" height="154" rx="2" fill="#f59e0b"/>
     
-    <!-- Section Title -->
-    <text x="18" y="24" class="sec-header" fill="#f59e0b">▶ AFILIASI &amp; PERAN UTAMA</text>
-    <text x="368" y="24" text-anchor="end" class="dos-meta" fill="#f59e0b">SYS.01</text>
-    <line x1="18" y1="34" x2="368" y2="34" stroke="#334155" stroke-width="0.8"/>
+    <!-- Header -->
+    <text x="16" y="22" class="sec-header" fill="#f59e0b">▶ AFILIASI &amp; PERAN UTAMA</text>
+    <text x="372" y="22" text-anchor="end" class="dos-meta-left" fill="#f59e0b">SEC_01</text>
+    <line x1="16" y1="30" x2="372" y2="30" stroke="#334155" stroke-width="0.8"/>
 
-    <!-- Item 1 -->
-    <text x="18" y="58" class="item-bullet" fill="#f59e0b">&gt;&gt;</text>
-    <text x="38" y="58" class="item-text"><tspan class="item-bold">Co-founder</tspan> @ TechServe Solutions</text>
-    <text x="38" y="73" font-family="'Courier New', monospace" font-size="10" fill="#94a3b8">(POS &amp; Web Systems for UMKM)</text>
+    <!-- Row 1: Co-founder (y=50, sub=65) -->
+    <text x="16" y="50" class="item-bullet" fill="#f59e0b">&gt;&gt;</text>
+    <text x="36" y="50" class="item-text"><tspan class="item-bold">Co-founder</tspan> @ TechServe Solutions</text>
+    <text x="36" y="65" class="item-sub">(POS &amp; Web Systems for UMKM)</text>
 
-    <!-- Item 2 -->
-    <text x="18" y="98" class="item-bullet" fill="#f59e0b">&gt;&gt;</text>
-    <text x="38" y="98" class="item-text"><tspan class="item-bold">Informatics Management</tspan></text>
-    <text x="38" y="113" font-family="'Courier New', monospace" font-size="10" fill="#94a3b8">@ Politeknik Negeri Medan</text>
+    <!-- Row 2: Informatics Management (y=88, sub=103) -->
+    <text x="16" y="88" class="item-bullet" fill="#f59e0b">&gt;&gt;</text>
+    <text x="36" y="88" class="item-text"><tspan class="item-bold">Informatics Management</tspan></text>
+    <text x="36" y="103" class="item-sub">@ Politeknik Negeri Medan</text>
 
-    <!-- Item 3 -->
-    <text x="18" y="138" class="item-bullet" fill="#f59e0b">&gt;&gt;</text>
-    <text x="38" y="138" class="item-text"><tspan class="item-bold">Committee Lead</tspan> @ MI Blitz Month Web Dev</text>
+    <!-- Row 3: Committee Lead (y=126, sub=138) -->
+    <text x="16" y="126" class="item-bullet" fill="#f59e0b">&gt;&gt;</text>
+    <text x="36" y="126" class="item-text"><tspan class="item-bold">Committee Lead</tspan></text>
+    <text x="36" y="139" class="item-sub">@ MI Blitz Month Web Dev</text>
   </g>
 
-  <!-- ================= RIGHT PANEL: ACTIVE QUESTS & DIRECTIVES ================= -->
-  <g transform="translate(435, 54)">
-    <rect x="0" y="0" width="385" height="152" rx="6" fill="url(#box-grad-2)" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.35"/>
-    <rect x="0" y="0" width="4" height="152" rx="2" fill="#38bdf8"/>
+  <!-- ================= RIGHT COLUMN: x=440 sampai x=826 (width: 386) ================= -->
+  <g transform="translate(440, 50)">
+    <rect x="0" y="0" width="386" height="154" rx="6" fill="url(#box-grad-2)" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.35"/>
+    <rect x="0" y="0" width="4" height="154" rx="2" fill="#38bdf8"/>
 
-    <!-- Section Title -->
-    <text x="18" y="24" class="sec-header" fill="#38bdf8">▶ ACTIVE QUESTS // PROYEK</text>
-    <text x="368" y="24" text-anchor="end" class="dos-meta" fill="#38bdf8">SYS.02</text>
-    <line x1="18" y1="34" x2="368" y2="34" stroke="#334155" stroke-width="0.8"/>
+    <!-- Header -->
+    <text x="16" y="22" class="sec-header" fill="#38bdf8">▶ ACTIVE QUESTS // PROYEK</text>
+    <text x="372" y="22" text-anchor="end" class="dos-meta-left" fill="#38bdf8">SEC_02</text>
+    <line x1="16" y1="30" x2="372" y2="30" stroke="#334155" stroke-width="0.8"/>
 
-    <!-- Quest 1 -->
-    <text x="18" y="58" class="item-bullet" fill="#38bdf8">◈</text>
-    <text x="38" y="58" class="item-text"><tspan class="item-bold">Cloud inventory &amp; POS</tspan> architecture</text>
-    <text x="38" y="73" font-family="'Courier New', monospace" font-size="10" fill="#94a3b8">tailored for Indonesian UMKM</text>
+    <!-- Quest 1 (y=50, sub=65) -->
+    <text x="16" y="50" class="item-bullet" fill="#38bdf8">◈</text>
+    <text x="36" y="50" class="item-text"><tspan class="item-bold">Cloud inventory &amp; POS</tspan> architecture</text>
+    <text x="36" y="65" class="item-sub">Tailored for local UMKM scale</text>
 
-    <!-- Quest 2 -->
-    <text x="18" y="98" class="item-bullet" fill="#38bdf8">◈</text>
-    <text x="38" y="98" class="item-text"><tspan class="item-bold">Core combat &amp; shaders</tspan> for</text>
-    <text x="38" y="113" font-family="'Courier New', monospace" font-size="10" fill="#38bdf8">"Morph the Hunter" (Godot Engine)</text>
+    <!-- Quest 2 (y=88, sub=103) -->
+    <text x="16" y="88" class="item-bullet" fill="#38bdf8">◈</text>
+    <text x="36" y="88" class="item-text"><tspan class="item-bold">Core combat &amp; shaders</tspan> for</text>
+    <text x="36" y="103" class="item-sub" fill="#38bdf8">"Morph the Hunter" (Godot Engine)</text>
 
-    <!-- Quest 3 -->
-    <text x="18" y="138" class="item-bullet" fill="#38bdf8">◈</text>
-    <text x="38" y="138" class="item-text"><tspan class="item-bold">UI/UX design systems</tspan> &amp; brutalist web</text>
+    <!-- Quest 3 (y=126, sub=138) -->
+    <text x="16" y="126" class="item-bullet" fill="#38bdf8">◈</text>
+    <text x="36" y="126" class="item-text"><tspan class="item-bold">UI/UX design systems</tspan></text>
+    <text x="36" y="139" class="item-sub">&amp; brutalist web interfaces</text>
   </g>
 
   <!-- Bottom Technical Meta -->
-  <text x="425" y="232" text-anchor="middle" class="dos-meta">SECURITY PROTOCOL: ENCRYPTED // NODE: MEDAN_ID // TACTICAL HUD INTEGRATED</text>
+  <text x="425" y="232" text-anchor="middle" class="dos-meta-left">PROTOCOL: ENCRYPTED // NODE: MEDAN_ID // TACTICAL HUD AUDITED</text>
 </svg>
