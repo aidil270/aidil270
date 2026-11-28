@@ -22,7 +22,7 @@
       </td>
       <td width="50%">
         <a href="https://www.aidilnadoly.dev/" target="_blank">
-          <img src="assets/connect/card-portfolio.svg" width="100%" alt="Portfolio" />
+          <img src="assets/connect/card-web.svg" width="100%" alt="Portfolio" />
         </a>
       </td>
     </tr>
